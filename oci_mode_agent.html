@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCI Mode Agent</title>
+  <style>
+    /* Base styles for the page */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      color: #00ff00;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.1rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    /* Container for the console text */
+    #console {
+      white-space: pre-wrap;
+      padding: 2rem;
+    }
+
+    /* Style for hyperlinks */
+    a {
+      color: #00ff00;
+      text-decoration: underline;
+    }
+    a:hover {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="console"></div>
+  <script>
+    // Lines to display in the simulated terminal
+    const lines = [
+      '>>> Connexion au réseau interne OCI...',
+      '>>> Authentification biométrique...',
+      '>>> Accès accordé.',
+      '>>> Portail détecté : nova.oci.fr',
+      'Bienvenue dans le FUTUR du support IT 🚀',
+      'Tous les tickets sont fermés pour cause de séminaire.',
+      'Préparez-vous à un voyage dans le temps et l\'espace numérique.'
+    ];
+
+    let lineIndex = 0;
+    let charIndex = 0;
+    const consoleElement = document.getElementById('console');
+
+    /**
+     * Types out the lines character by character to simulate
+     * a command-line experience.
+     */
+    function type() {
+      if (lineIndex < lines.length) {
+        if (charIndex < lines[lineIndex].length) {
+          consoleElement.textContent += lines[lineIndex][charIndex];
+          charIndex++;
+          // Adjust typing speed here (ms per character)
+          setTimeout(type, 50);
+        } else {
+          consoleElement.textContent += '\n';
+          lineIndex++;
+          charIndex = 0;
+          // Pause between lines (ms)
+          setTimeout(type, 300);
+        }
+      } else {
+        // Display link to the portal after animation finishes
+        const linkContainer = document.createElement('div');
+        linkContainer.style.marginTop = '1rem';
+        const portalLink = document.createElement('a');
+        portalLink.href = 'https://nova.oci.fr';
+        portalLink.target = '_blank';
+        portalLink.textContent = 'Accéder au portail OCI (nova.oci.fr)';
+        linkContainer.appendChild(portalLink);
+        consoleElement.appendChild(linkContainer);
+      }
+    }
+
+    // Start the typing animation when the page loads
+    type();
+  </script>
+</body>
+</html>
